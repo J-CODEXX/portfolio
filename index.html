@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Jithu George — CSE Student and Aspiring Cloud Engineer. Building hands-on experience with AWS, Linux, networking and Python.">
+  <title>Jithu George — CSE Student | Aspiring Cloud Engineer</title>
+  <!-- Relative paths keep this site working on both GitHub Pages and AWS EC2 with Nginx -->
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <!-- Small, non-blocking script used only for one-time scroll reveals -->
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <!-- Keyboard accessibility: lets keyboard users jump straight to main content -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Inline SVG filter for the dynamic Duotone palette map (leaves original photo untouched) -->
+  <svg class="svg-filters" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="duotone-palette" color-interpolation-filters="sRGB">
+        <!-- Convert to perceptual grayscale -->
+        <feColorMatrix type="saturate" values="0" />
+        <!-- Map shadows (#1C1C1C) -> midtones (#FF6B00) -> highlights (#F2E8D5) -->
+        <feComponentTransfer>
+          <feFuncR type="table" tableValues="0.11 0.85 0.95" />
+          <feFuncG type="table" tableValues="0.11 0.42 0.91" />
+          <feFuncB type="table" tableValues="0.11 0.04 0.84" />
+        </feComponentTransfer>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- =========================================================
+       NAVIGATION
+       Deep Charcoal bar with Sand Beige text and Orange accent.
+       ========================================================= -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="#home" aria-label="Jithu George home">
+        <span class="brand-mark" aria-hidden="true">JG</span>
+        <span class="brand-text">Jithu George</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- =========================================================
+         HERO / HOME SECTION
+         Asymmetrical editorial layout with subtle grid background.
+         ========================================================= -->
+    <section id="home" class="hero grid-bg" aria-labelledby="hero-title">
+      <!-- Interactive particle network canvas (decorative, skips if reduced-motion or no JS) -->
+      <canvas id="hero-particles" class="hero-particles" aria-hidden="true"></canvas>
+      <div class="container hero-grid">
+        <div class="hero-main">
+          <p class="eyebrow hero-animate hero-delay-1">CSE Student | Aspiring Cloud Engineer</p>
+          <h1 id="hero-title" class="hero-name hero-animate hero-delay-2">Jithu<br>George</h1>
+          <p class="hero-intro hero-animate hero-delay-3">
+            I’m building hands-on experience with AWS, Linux, networking and Python through practical projects.
+          </p>
+
+          <div class="hero-actions hero-animate hero-delay-4">
+            <a class="btn btn-primary" href="#projects">
+              View Projects <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="btn btn-secondary" href="https://github.com/J-CODEXX" target="_blank"
+              rel="noopener noreferrer">GitHub</a>
+            <a class="btn btn-secondary" href="#contact">Contact</a>
+          </div>
+        </div>
+
+        <!-- Right column: stylish editorial portrait frame + factual summary panel -->
+        <div class="hero-aside hero-animate hero-delay-5">
+          <figure class="hero-portrait" id="hero-portrait">
+            <div class="shutter-stage">
+              <!-- Opposite-shifting geometric backdrop for magnetic parallax depth -->
+              <div class="shutter-backdrop" aria-hidden="true"></div>
+              <!-- Geometric CSS clip-path shutter unmasking on load & hover -->
+              <div class="shutter-frame">
+                <img class="shutter-img" src="assets/portrait-shutter.jpg" alt="Editorial portrait of Jithu George">
+              </div>
+            </div>
+            <figcaption class="portrait-caption">
+              <span>Jithu George</span>
+              <span class="panel-index" aria-hidden="true">IMG—01</span>
+            </figcaption>
+          </figure>
+
+          <aside class="hero-panel" aria-label="Current focus overview">
+            <div class="panel-header">
+              <span class="panel-label">Focus Overview</span>
+              <span class="panel-index" aria-hidden="true">01</span>
+            </div>
+            <dl class="panel-list">
+              <div class="panel-row">
+                <dt>Direction</dt>
+                <dd>Cloud Engineering &amp; Infrastructure</dd>
+              </div>
+              <div class="panel-row">
+                <dt>Core Foundations</dt>
+                <dd>AWS EC2, Linux, Nginx, Networking, Python</dd>
+              </div>
+              <div class="panel-row">
+                <dt>Active Build</dt>
+                <dd>CloudOps Starter (In progress)</dd>
+              </div>
+              <div class="panel-row">
+                <dt>Currently Learning</dt>
+                <dd>AWS S3 &amp; CloudWatch</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ABOUT SECTION
+         Short, honest introduction without invented credentials.
+         ========================================================= -->
+    <section id="about" class="section section-bordered" data-reveal aria-labelledby="about-heading">
+      <div class="container split-layout">
+        <div class="section-meta">
+          <span class="section-number" aria-hidden="true">02</span>
+          <h2 id="about-heading" class="section-title">About</h2>
+
+          <!-- Scroll-linked 3D wireframe cube (pure CSS 3D rotated by script.js on scroll) -->
+          <div class="cube-stage" aria-hidden="true">
+            <div class="cube-scene">
+              <div class="cube" id="scroll-cube">
+                <div class="cube-face cube-front"></div>
+                <div class="cube-face cube-back"></div>
+                <div class="cube-face cube-right"></div>
+                <div class="cube-face cube-left"></div>
+                <div class="cube-face cube-top"></div>
+                <div class="cube-face cube-bottom"></div>
+                <div class="cube-core"></div>
+              </div>
+            </div>
+            <span class="cube-caption">Scroll to inspect · 01</span>
+          </div>
+        </div>
+
+        <div class="about-content">
+          <p class="lead">
+            I’m a Computer Science and Engineering student focused on understanding how cloud infrastructure works from
+            the ground up.
+          </p>
+          <p>
+            Rather than stopping at theory, I prefer learning through small, concrete builds—setting up Linux servers,
+            serving sites with Nginx, practicing core networking concepts, and writing Python scripts to solve everyday
+            problems. This portfolio documents what I have built so far, what is still in progress, and what I am
+            actively learning next.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TECHNICAL SKILLS SECTION
+         Grouped by category. No percentages or skill bars.
+         ========================================================= -->
+    <section id="skills" class="section section-bordered" data-reveal aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="section-header-row">
+          <div class="section-meta">
+            <span class="section-number" aria-hidden="true">03</span>
+            <h2 id="skills-heading" class="section-title">Technical Skills</h2>
+          </div>
+          <p class="section-note">Grouped by area—no arbitrary proficiency percentages.</p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-group">
+            <h3 class="skill-category">Cloud</h3>
+            <ul class="skill-list">
+              <li>AWS EC2</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3 class="skill-category">Systems &amp; Networking</h3>
+            <ul class="skill-list">
+              <li>Linux</li>
+              <li>Nginx</li>
+              <li>Computer networking</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3 class="skill-category">Programming</h3>
+            <ul class="skill-list">
+              <li>Python</li>
+              <li>Java</li>
+              <li>C</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3 class="skill-category">Databases</h3>
+            <ul class="skill-list">
+              <li>SQL</li>
+              <li>MySQL</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3 class="skill-category">Tools</h3>
+            <ul class="skill-list">
+              <li>Git</li>
+              <li>GitHub</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Separate section for technologies not yet used in a finished project -->
+        <div class="learning-box">
+          <div class="learning-header">
+            <span class="status-badge status-badge--accent">Currently learning</span>
+            <p class="learning-note">Kept here until I have used them in a completed project.</p>
+          </div>
+          <ul class="learning-list">
+            <li>AWS S3</li>
+            <li>AWS CloudWatch</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PROJECTS SECTION
+         To add a new project:
+         1. Copy one <article class="project-card">...</article> block.
+         2. Add "project-card--featured" if you want a Deep Charcoal card.
+         3. Replace the placeholder box with:
+            <img src="assets/your-image.png" alt="Short description">
+         4. Update the title, status, description, tags, and repository link.
+         ========================================================= -->
+    <section id="projects" class="section section-bordered grid-bg projects-section" data-reveal
+      aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-header-row">
+          <div class="section-meta">
+            <span class="section-number" aria-hidden="true">04</span>
+            <h2 id="projects-heading" class="section-title">Projects</h2>
+          </div>
+          <p class="section-note">Selected hands-on work and projects in progress. Scroll vertically through the deck.
+          </p>
+        </div>
+
+        <!-- Auto-generated clickable project jump rail -->
+        <div class="gallery-rail" id="gallery-rail" aria-label="Jump to project"></div>
+
+        <div class="projects-stack" id="projects-grid">
+          <!-- PROJECT 1: CloudOps Starter (Featured Charcoal Card) -->
+          <article class="project-card project-card--featured">
+            <div class="project-media">
+              <img src="assets/cloudops-starter.png" alt="AWS EC2 icon for CloudOps Starter">
+            </div>
+
+            <div class="project-body">
+              <div class="project-top">
+                <span class="status-badge status-badge--accent">In progress</span>
+                <span class="project-index" aria-hidden="true">P—01</span>
+              </div>
+
+              <h3 class="project-title">CloudOps Starter</h3>
+              <p class="project-desc">
+                Website hosting on AWS EC2 with Ubuntu and Nginx. Focuses on launching and configuring a Linux server to
+                serve static web files reliably.
+              </p>
+              <p class="project-detail">
+                <strong>Planned (not yet implemented):</strong> AWS S3 backups and CloudWatch monitoring.
+              </p>
+
+              <ul class="tag-list" aria-label="Technologies used">
+                <li>AWS EC2</li>
+                <li>Ubuntu</li>
+                <li>Nginx</li>
+              </ul>
+
+              <div class="project-footer">
+                <!-- Uncomment and update once the repository is public:
+                <a class="project-link" href="https://github.com/J-CODEXX/YOUR-REPO" target="_blank" rel="noopener noreferrer">View Repository</a>
+                -->
+                <span
+                  class="placeholder-link">---------------------------------------------------------------------</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 2: SentinelX (Featured Charcoal Card) -->
+          <article class="project-card project-card--featured">
+            <div class="project-media">
+              <img src="assets/sentinelx.png" alt="SentinelX Global Security Command Center dashboard">
+            </div>
+
+            <div class="project-body">
+              <div class="project-top">
+                <span class="status-badge status-badge--light">Academic team project</span>
+                <span class="project-index" aria-hidden="true">P—02</span>
+              </div>
+
+              <h3 class="project-title">SentinelX</h3>
+              <p class="project-desc">
+                A desktop application that simulates Security Operations Center (SOC) incident management and response
+                workflows.
+              </p>
+
+              <ul class="tag-list" aria-label="Technologies used">
+                <li>Java</li>
+                <li>Java Swing</li>
+                <li>MySQL</li>
+              </ul>
+
+              <div class="project-footer">
+                <a class="project-link" href="https://github.com/J-CODEXX/SentinelX" target="_blank"
+                  rel="noopener noreferrer">
+                  View Repository <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 3: File Organizer -->
+          <article class="project-card">
+            <div class="project-media">
+              <img src="assets/file-organizer.png" alt="File Organizer Python script sorting files in terminal">
+            </div>
+
+            <div class="project-body">
+              <div class="project-top">
+                <span class="status-badge status-badge--outline">Python script</span>
+                <span class="project-index" aria-hidden="true">P—03</span>
+              </div>
+
+              <h3 class="project-title">File Organizer</h3>
+              <p class="project-desc">
+                A Python project that automatically sorts files into categorized folders such as Images, Documents,
+                Installers, and Others.
+              </p>
+
+              <ul class="tag-list" aria-label="Technologies used">
+                <li>Python</li>
+              </ul>
+
+              <div class="project-footer">
+                <a class="project-link" href="https://github.com/J-CODEXX/file_organiser" target="_blank"
+                  rel="noopener noreferrer">
+                  View Repository <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 4: API User Manager -->
+          <article class="project-card">
+            <div class="project-media">
+              <img src="assets/log-analyzer.png" alt="API User Manager Python script terminal output">
+            </div>
+
+            <div class="project-body">
+              <div class="project-top">
+                <span class="status-badge status-badge--outline">Python utility</span>
+                <span class="project-index" aria-hidden="true">P—04</span>
+              </div>
+
+              <h3 class="project-title">API User Manager</h3>
+              <p class="project-desc">
+                A Python-based API automation tool that fetches, stores, searches, and exports user data using REST
+                APIs, JSON, and CSV.
+              </p>
+              <dl class="project-notes">
+                <div>
+                  <dt>What it analyzes:</dt>
+                  <dd>Fetches and analyzes user records, including names, email addresses, and usernames, from a REST
+                    API.</dd>
+                </div>
+                <div>
+                  <dt>How it works:</dt>
+                  <dd>Retrieves data from JSONPlaceholder, stores it in JSON, allows users to search by name, and
+                    exports selected records to CSV.</dd>
+                </div>
+              </dl>
+
+              <ul class="tag-list" aria-label="Technologies used">
+                <li>Python</li>
+              </ul>
+
+              <div class="project-footer">
+                <a class="project-link" href="https://github.com/J-CODEXX/api-user-directory" target="_blank"
+                  rel="noopener noreferrer">
+                  View Repository <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CONTACT SECTION
+         LinkedIn and Email links are commented out so they remain
+         hidden until you add your real URL and email address.
+         ========================================================= -->
+    <section id="contact" class="section section-bordered" data-reveal aria-labelledby="contact-heading">
+      <div class="container split-layout">
+        <div class="section-meta">
+          <span class="section-number" aria-hidden="true">05</span>
+          <h2 id="contact-heading" class="section-title">Contact</h2>
+        </div>
+
+        <div class="contact-content">
+          <p class="lead">
+            Follow my code, experiments, and ongoing cloud projects on GitHub.
+          </p>
+
+          <div class="contact-links">
+            <a class="btn btn-primary" href="https://github.com/J-CODEXX" target="_blank" rel="noopener noreferrer">
+              GitHub — @J-CODEXX <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+
+
+            <a class="btn btn-secondary" href="www.linkedin.com/in/
+jithu-george-587042389" target="_blank" rel="noopener noreferrer">
+              LinkedIn
+            </a>
+
+
+
+            <a class="btn btn-secondary" href="georgejithu262@gmail.com">
+              Email
+            </a>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">&copy; Jithu George</p>
+      <a class="footer-top" href="#home">Back to top <span aria-hidden="true">&uarr;</span></a>
+    </div>
+  </footer>
+</body>
+
+</html>

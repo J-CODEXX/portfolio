@@ -1,0 +1,1202 @@
+/* =====================================================================
+   COLOR PALETTE VARIABLES
+   Change these three values to re-theme the entire portfolio.
+   ===================================================================== */
+:root {
+  --bg-beige: #F2E8D5;      /* Sand Beige: main background */
+  --accent-orange: #FF6B00; /* Vivid Orange: primary buttons, highlights, accents */
+  --ink-charcoal: #1C1C1C;  /* Deep Charcoal: text, navigation, featured cards */
+
+  /* Typography & layout helpers (derived from the core palette only) */
+  --font-sans: "Helvetica Neue", Helvetica, Arial, system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --max-width: 1160px;
+  --border-width: 1.5px;
+  --radius: 2px;
+}
+
+/* =====================================================================
+   BASE RESET & ACCESSIBILITY
+   ===================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink-charcoal);
+  background-color: var(--bg-beige);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+/* Strong, clear focus ring for keyboard navigation */
+:focus-visible {
+  outline: 3px solid var(--accent-orange);
+  outline-offset: 3px;
+}
+
+/* Skip link is hidden off-screen until focused via keyboard */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  z-index: 1000;
+  padding: 0.75rem 1rem;
+  background-color: var(--accent-orange);
+  color: var(--ink-charcoal);
+  font-weight: 700;
+  text-decoration: none;
+  border: var(--border-width) solid var(--ink-charcoal);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.svg-filters {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* =====================================================================
+   SHARED LAYOUT HELPERS
+   ===================================================================== */
+.container {
+  width: min(var(--max-width), 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+}
+
+.section-bordered {
+  border-top: var(--border-width) solid var(--ink-charcoal);
+}
+
+/* Subtle editorial graph grid using pure CSS gradients */
+.grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(28, 28, 28, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(28, 28, 28, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.section-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.section-number {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  display: inline-block;
+  width: fit-content;
+  padding: 0.15rem 0.45rem;
+  background-color: var(--accent-orange);
+  color: var(--ink-charcoal);
+}
+
+.section-title {
+  margin: 0;
+  font-size: clamp(1.85rem, 3.5vw, 2.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+}
+
+.section-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.section-note {
+  margin: 0;
+  font-size: 0.95rem;
+  max-width: 34ch;
+}
+
+.split-layout {
+  display: grid;
+  grid-template-columns: minmax(200px, 0.42fr) 1fr;
+  gap: 2.5rem 3.5rem;
+  align-items: start;
+}
+
+.lead {
+  margin-top: 0;
+  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+  line-height: 1.35;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+/* =====================================================================
+   BUTTONS
+   Charcoal text on Vivid Orange keeps contrast strong and readable.
+   ===================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.8rem 1.35rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  border: var(--border-width) solid var(--ink-charcoal);
+  border-radius: var(--radius);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--ink-charcoal);
+}
+
+.btn:active {
+  transform: translate(0, 0);
+  box-shadow: none;
+}
+
+.btn:hover .btn-arrow,
+.btn:focus-visible .btn-arrow,
+.project-link:hover .btn-arrow,
+.project-link:focus-visible .btn-arrow {
+  transform: translateX(4px);
+}
+
+.btn-arrow {
+  display: inline-block;
+  transition: transform 0.18s ease;
+}
+
+.btn-primary {
+  background-color: var(--accent-orange);
+  color: var(--ink-charcoal);
+}
+
+.btn-secondary {
+  background-color: var(--bg-beige);
+  color: var(--ink-charcoal);
+}
+
+.btn-secondary:hover {
+  background-color: var(--ink-charcoal);
+  color: var(--bg-beige);
+  box-shadow: 4px 4px 0 var(--accent-orange);
+}
+
+/* =====================================================================
+   NAVIGATION HEADER
+   ===================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--ink-charcoal);
+  color: var(--bg-beige);
+  border-bottom: 3px solid var(--accent-orange);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.9rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-size: 1.05rem;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  background-color: var(--accent-orange);
+  color: var(--ink-charcoal);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 800;
+  border-radius: var(--radius);
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.4rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-list a {
+  display: inline-block;
+  padding-block: 0.2rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.16s ease;
+}
+
+.nav-list a:hover {
+  border-bottom-color: var(--accent-orange);
+}
+
+/* =====================================================================
+   HERO SECTION (Asymmetrical 2-column layout)
+   ===================================================================== */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(3.5rem, 8vw, 6.5rem);
+}
+
+.hero-particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.45fr 0.85fr;
+  gap: 3rem;
+  align-items: end;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin: 0 0 1.25rem;
+  padding: 0.3rem 0.7rem;
+  background-color: var(--accent-orange);
+  color: var(--ink-charcoal);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: var(--border-width) solid var(--ink-charcoal);
+}
+
+.hero-name {
+  margin: 0 0 1.25rem;
+  font-size: clamp(3.4rem, 8.5vw, 6.6rem);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  font-weight: 900;
+}
+
+.hero-intro {
+  margin: 0 0 2rem;
+  max-width: 50ch;
+  font-size: clamp(1.08rem, 1.8vw, 1.25rem);
+  line-height: 1.5;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+/* Right-side portrait frame + editorial summary box */
+.hero-aside {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.hero-portrait {
+  margin: 0;
+  position: relative;
+  --px: 0px;
+  --py: 0px;
+}
+
+/* Shutter / Geometric Unmasking + Magnetic Parallax Stage */
+.shutter-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 1.15rem;
+  background-color: var(--bg-beige);
+  border: var(--border-width) solid var(--ink-charcoal);
+  border-bottom: none;
+  box-shadow: 6px 0 0 var(--ink-charcoal);
+  overflow: hidden;
+}
+
+/* Opposite-shifting Deep Charcoal architectural backdrop */
+.shutter-backdrop {
+  position: absolute;
+  inset: 1.55rem;
+  background-color: var(--ink-charcoal);
+  border: var(--border-width) solid var(--ink-charcoal);
+  transform: translate3d(calc(var(--px) * -1), calc(var(--py) * -1), 0);
+  transition: transform 0.24s ease-out;
+}
+
+/* Entrance: expands from a tight diamond polygon into the full portrait */
+@keyframes shutterUnmask {
+  0% {
+    clip-path: polygon(50% 24%, 76% 50%, 50% 76%, 24% 50%);
+  }
+  45% {
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  }
+  100% {
+    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+  }
+}
+
+@keyframes shutterZoom {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.shutter-frame {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 350px;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border: 2px solid var(--ink-charcoal);
+  background-color: var(--bg-beige);
+  clip-path: polygon(0% 0%, 50% 0%, 100% 0%, 100% 50%, 100% 100%, 50% 100%, 0% 100%, 0% 50%);
+  animation: shutterUnmask 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+  transform: translate3d(var(--px), var(--py), 0);
+  transition: clip-path 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.24s ease-out;
+}
+
+.shutter-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  animation: shutterZoom 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Hover / focus slices opposite corners into a crisp architectural chamfer */
+.hero-portrait:hover .shutter-frame,
+.hero-portrait:focus-within .shutter-frame {
+  clip-path: polygon(7% 0%, 50% 0%, 100% 0%, 100% 50%, 100% 93%, 93% 100%, 0% 100%, 0% 7%) !important;
+}
+
+.hero-portrait:hover .shutter-img,
+.hero-portrait:focus-within .shutter-img {
+  transform: scale(1.04);
+}
+
+.portrait-caption {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.65rem 1.1rem;
+  background-color: var(--ink-charcoal);
+  color: var(--bg-beige);
+  border: var(--border-width) solid var(--ink-charcoal);
+  box-shadow: 6px 6px 0 var(--ink-charcoal);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.hero-panel {
+  background-color: var(--bg-beige);
+  border: var(--border-width) solid var(--ink-charcoal);
+  box-shadow: 6px 6px 0 var(--ink-charcoal);
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1.1rem;
+  background-color: var(--ink-charcoal);
+  color: var(--bg-beige);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.panel-index {
+  color: var(--accent-orange);
+}
+
+.panel-list {
+  margin: 0;
+}
+
+.panel-row {
+  padding: 0.9rem 1.1rem;
+  border-top: 1px solid var(--ink-charcoal);
+}
+
+.panel-row:first-child {
+  border-top: none;
+}
+
+.panel-row dt {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.2rem;
+  opacity: 0.8;
+}
+
+.panel-row dd {
+  margin: 0;
+  font-weight: 700;
+  font-size: 0.98rem;
+}
+
+/* =====================================================================
+   ABOUT SECTION & SCROLL-LINKED 3D WIREFRAME CUBE
+   Pure CSS 3D cube rotated and gently expanded by script.js on scroll.
+   ===================================================================== */
+.about-content {
+  max-width: 65ch;
+}
+
+.about-content p:last-child {
+  margin-bottom: 0;
+}
+
+.cube-stage {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.cube-scene {
+  width: 132px;
+  height: 132px;
+  perspective: 520px;
+  display: grid;
+  place-items: center;
+}
+
+.cube {
+  --size: 84px;
+  --explode: 0px;
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  transform-style: preserve-3d;
+  transform: rotateX(-24deg) rotateY(32deg);
+  will-change: transform;
+}
+
+.cube-face {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  border: 1.5px solid var(--ink-charcoal);
+  background-color: rgba(242, 232, 213, 0.25);
+  backface-visibility: visible;
+}
+
+.cube-front  { transform: translateZ(calc(var(--size) / 2 + var(--explode))); }
+.cube-back   { transform: rotateY(180deg) translateZ(calc(var(--size) / 2 + var(--explode))); }
+.cube-right  { transform: rotateY(90deg) translateZ(calc(var(--size) / 2 + var(--explode))); }
+.cube-left   { transform: rotateY(-90deg) translateZ(calc(var(--size) / 2 + var(--explode))); }
+.cube-top    { transform: rotateX(90deg) translateZ(calc(var(--size) / 2 + var(--explode))); }
+.cube-bottom { transform: rotateX(-90deg) translateZ(calc(var(--size) / 2 + var(--explode))); }
+
+.cube-core {
+  position: absolute;
+  inset: 24px;
+  background-color: var(--accent-orange);
+  border: 1.5px solid var(--ink-charcoal);
+  transform: rotateY(45deg) rotateX(20deg);
+}
+
+.cube-caption {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.75;
+}
+
+/* =====================================================================
+   TECHNICAL SKILLS SECTION
+   ===================================================================== */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  border-top: var(--border-width) solid var(--ink-charcoal);
+  border-left: var(--border-width) solid var(--ink-charcoal);
+}
+
+.skill-group {
+  padding: 1.4rem;
+  background-color: var(--bg-beige);
+  border-right: var(--border-width) solid var(--ink-charcoal);
+  border-bottom: var(--border-width) solid var(--ink-charcoal);
+}
+
+.skill-category {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--accent-orange);
+}
+
+.skill-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.skill-list li {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.learning-box {
+  margin-top: 2rem;
+  padding: 1.4rem 1.5rem;
+  background-color: var(--ink-charcoal);
+  color: var(--bg-beige);
+  border: var(--border-width) solid var(--ink-charcoal);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem 2rem;
+}
+
+.learning-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.learning-note {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--bg-beige);
+}
+
+.learning-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.learning-list li {
+  padding: 0.4rem 0.9rem;
+  border: 1.5px solid var(--accent-orange);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 700;
+  border-radius: var(--radius);
+}
+
+/* =====================================================================
+   BADGES
+   ===================================================================== */
+.status-badge {
+  display: inline-block;
+  width: fit-content;
+  padding: 0.2rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: var(--radius);
+}
+
+.status-badge--accent {
+  background-color: var(--accent-orange);
+  color: var(--ink-charcoal);
+}
+
+.status-badge--light {
+  background-color: var(--bg-beige);
+  color: var(--ink-charcoal);
+}
+
+.status-badge--outline {
+  border: 1.5px solid var(--ink-charcoal);
+  color: var(--ink-charcoal);
+}
+
+/* =====================================================================
+   PROJECTS SECTION — VERTICAL STICKY CARD DECK (Zero Horizontal Scroll)
+   Each project is a wide editorial folder spread. On desktop with JS
+   enabled and reduced motion off, cards stack vertically as you scroll
+   down, while buried cards subtly scale back for crisp 3D depth.
+   ===================================================================== */
+.projects-section {
+  overflow-x: clip;
+}
+
+.gallery-rail {
+  display: none;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+html.js-stack-enabled .gallery-rail {
+  display: flex;
+  position: sticky;
+  top: 72px;
+  z-index: 40;
+  padding-block: 0.65rem;
+  background-color: var(--bg-beige);
+  border-top: 1px solid rgba(28, 28, 28, 0.2);
+  border-bottom: 1.5px solid var(--ink-charcoal);
+}
+
+.gallery-chip {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.72rem;
+  background-color: var(--bg-beige);
+  color: var(--ink-charcoal);
+  border: 1.5px solid var(--ink-charcoal);
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+
+.gallery-chip:hover,
+.gallery-chip:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--accent-orange);
+}
+
+.gallery-chip.is-active {
+  background-color: var(--accent-orange);
+  color: var(--ink-charcoal);
+  border-color: var(--ink-charcoal);
+  box-shadow: 3px 3px 0 var(--ink-charcoal);
+}
+
+.projects-stack {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+}
+
+/* Wide, taller squarish editorial spread on desktop (zero horizontal page scroll) */
+.projects-stack .project-card {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: stretch;
+  min-height: clamp(410px, 56vh, 520px);
+  transform-origin: center top;
+  will-change: transform, opacity;
+}
+
+.projects-stack .project-body {
+  padding: 2rem;
+  gap: 1.05rem;
+}
+
+.projects-stack .project-media {
+  aspect-ratio: auto;
+  min-height: 100%;
+  border-bottom: none;
+  border-right: var(--border-width) solid var(--ink-charcoal);
+}
+
+.projects-stack .project-card--featured .project-media {
+  border-right-color: var(--accent-orange);
+}
+
+/* Sticky vertical stacking deck activated on desktop >= 860px */
+html.js-stack-enabled .projects-stack {
+  padding-bottom: 4.5rem;
+  gap: 3.5rem;
+}
+
+html.js-stack-enabled .projects-stack .project-card {
+  position: sticky;
+  top: calc(128px + var(--stack-index, 0) * 14px);
+  z-index: calc(10 + var(--stack-index, 0));
+  box-shadow: 0 -8px 24px rgba(28, 28, 28, 0.14), 6px 6px 0 var(--ink-charcoal);
+  transition: box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+html.js-stack-enabled .projects-stack .project-card--featured {
+  box-shadow: 0 -8px 24px rgba(28, 28, 28, 0.18), 6px 6px 0 var(--accent-orange);
+}
+
+html.js-stack-enabled .projects-stack .project-card.is-focused {
+  border-color: var(--accent-orange);
+}
+
+@media (max-width: 860px) {
+  .projects-stack .project-card {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .projects-stack .project-body {
+    padding: 1.5rem;
+  }
+
+  .projects-stack .project-media {
+    aspect-ratio: 16 / 9;
+    min-height: 200px;
+    border-right: none;
+    border-bottom: var(--border-width) solid var(--ink-charcoal);
+  }
+
+  .projects-stack .project-card--featured .project-media {
+    border-bottom-color: var(--accent-orange);
+  }
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-beige);
+  color: var(--ink-charcoal);
+  border: var(--border-width) solid var(--ink-charcoal);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.project-card:hover,
+.project-card:focus-within {
+  transform: translate(-3px, -3px);
+  box-shadow: 6px 6px 0 var(--ink-charcoal);
+}
+
+/* Featured cards use Deep Charcoal background with Sand Beige text */
+.project-card--featured {
+  background-color: var(--ink-charcoal);
+  color: var(--bg-beige);
+}
+
+.project-card--featured:hover,
+.project-card--featured:focus-within {
+  box-shadow: 6px 6px 0 var(--accent-orange);
+}
+
+/* Screenshot / media area */
+.project-media {
+  border-bottom: var(--border-width) solid var(--ink-charcoal);
+  background-color: var(--bg-beige);
+  color: var(--ink-charcoal);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.project-card--featured .project-media {
+  border-bottom-color: var(--accent-orange);
+}
+
+.project-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.project-card:hover .project-media img,
+.project-card:focus-within .project-media img {
+  transform: scale(1.035);
+}
+
+.media-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 1.25rem;
+  text-align: center;
+  border: 1.5px dashed rgba(28, 28, 28, 0.45);
+  margin: 0.75rem;
+  height: calc(100% - 1.5rem);
+}
+
+.placeholder-label {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.placeholder-hint {
+  font-size: 0.82rem;
+  opacity: 0.8;
+}
+
+.placeholder-hint code {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+/* Before / After demo split placeholder (File Organizer) */
+.media-placeholder--split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  padding: 0;
+  border: none;
+}
+
+.split-slot {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.85rem;
+  text-align: center;
+  border: 1.5px dashed rgba(28, 28, 28, 0.45);
+}
+
+/* Card content body */
+.project-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.9rem;
+  padding: 1.5rem;
+}
+
+.project-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.project-index {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  opacity: 0.75;
+}
+
+.project-title {
+  margin: 0;
+  font-size: 1.45rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+}
+
+.project-desc,
+.project-detail {
+  margin: 0;
+  font-size: 0.97rem;
+  line-height: 1.55;
+}
+
+.project-notes {
+  margin: 0;
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.85rem;
+  border-left: 3px solid var(--accent-orange);
+  background-color: rgba(28, 28, 28, 0.05);
+  font-size: 0.9rem;
+}
+
+.project-notes dt {
+  font-weight: 700;
+}
+
+.project-notes dd {
+  margin: 0.1rem 0 0;
+  opacity: 0.88;
+}
+
+/* Technology tags */
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tag-list li {
+  padding: 0.2rem 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: 1.5px solid var(--ink-charcoal);
+  border-radius: var(--radius);
+}
+
+.project-card--featured .tag-list li {
+  border-color: var(--bg-beige);
+}
+
+/* Card bottom link area */
+.project-footer {
+  margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(28, 28, 28, 0.22);
+}
+
+.project-card--featured .project-footer {
+  border-top-color: rgba(242, 232, 213, 0.25);
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  border-bottom: 2px solid var(--accent-orange);
+  padding-bottom: 0.1rem;
+}
+
+.project-link:hover {
+  background-color: var(--accent-orange);
+  color: var(--ink-charcoal);
+}
+
+.placeholder-link {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  opacity: 0.75;
+}
+
+/* =====================================================================
+   CONTACT SECTION
+   ===================================================================== */
+.contact-content {
+  max-width: 60ch;
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 1.5rem;
+}
+
+/* =====================================================================
+   FOOTER
+   ===================================================================== */
+.site-footer {
+  background-color: var(--ink-charcoal);
+  color: var(--bg-beige);
+  border-top: 3px solid var(--accent-orange);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 1.4rem;
+}
+
+.footer-copy {
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.footer-top {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 2px solid var(--accent-orange);
+  padding-bottom: 0.1rem;
+}
+
+/* =====================================================================
+   RESTRAINED MOTION
+   - Hero staggered entrance finishes in ~0.76s (under 1 second).
+   - Scroll reveals only hide elements when script.js adds
+     "js-reveal-enabled" to <html>, keeping content visible without JS.
+   - Reduced-motion preference disables all animations & transitions.
+   ===================================================================== */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-animate {
+  animation: heroFadeUp 0.42s ease-out both;
+}
+
+.hero-delay-1 { animation-delay: 0ms; }
+.hero-delay-2 { animation-delay: 90ms; }
+.hero-delay-3 { animation-delay: 180ms; }
+.hero-delay-4 { animation-delay: 270ms; }
+.hero-delay-5 { animation-delay: 340ms; }
+
+html.js-reveal-enabled [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.45s ease-out, transform 0.45s ease-out;
+}
+
+html.js-reveal-enabled [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .hero-animate,
+  html.js-reveal-enabled [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .hero-particles,
+  .gallery-progress-wrap {
+    display: none !important;
+  }
+}
+
+/* =====================================================================
+   RESPONSIVE BREAKPOINTS
+   ===================================================================== */
+@media (max-width: 860px) {
+  .hero-grid,
+  .split-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-aside {
+    max-width: 480px;
+  }
+}
+
+@media (max-width: 560px) {
+  .container {
+    width: min(var(--max-width), 100% - 1.75rem);
+  }
+
+  .nav-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  .media-placeholder--split {
+    grid-template-columns: 1fr;
+  }
+
+  .project-media {
+    aspect-ratio: auto;
+    min-height: 180px;
+  }
+}
